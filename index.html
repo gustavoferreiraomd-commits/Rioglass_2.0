@@ -89,6 +89,12 @@ nav a:hover{color:#fff;}
   gap:20px;
   transition:.3s;
   z-index:2000;
+  text-emphasis-color: white;
+}
+
+.mobile-menu a{
+  color: #fff;
+  text-decoration: none;
 }
 
 .mobile-menu.active{
@@ -425,7 +431,7 @@ nav a:hover{color:#fff;}
     <div class="carousel">
       <button class="prev">‹</button>
 
-      <img src="concerto_carro.png" class="active">
+      <img src="/concerto_carro.png" class="active">
       <img src="foto.car2.png">
       <img src="foto.car3.png">
 
@@ -449,12 +455,21 @@ nav a:hover{color:#fff;}
 const menuBtn = document.getElementById("menuBtn");
 const menu = document.getElementById("menu");
 
-menuBtn.addEventListener("click", ()=>{
+// Abre/fecha menu ao clicar no botão
+menuBtn.addEventListener("click", (e) => {
   menu.classList.toggle("active");
+  e.stopPropagation(); // Evita que o clique feche imediatamente
 });
 
-const cases = document.querySelectorAll('.case');
+// Fecha o menu se clicar fora dele
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target) && e.target !== menuBtn) {
+    menu.classList.remove("active");
+  }
+});
 
+// Animação das cases ao scroll
+const cases = document.querySelectorAll('.case');
 const observer = new IntersectionObserver((entries)=>{
   entries.forEach(entry=>{
     if(entry.isIntersecting){
@@ -462,21 +477,16 @@ const observer = new IntersectionObserver((entries)=>{
     }
   });
 },{threshold:0.2});
-
 cases.forEach(el => observer.observe(el));
 
+// CAROUSEL
 document.querySelectorAll('.carousel').forEach(carousel => {
-
   const images = carousel.querySelectorAll('img');
   let index = 0;
 
   const showImage = (i)=>{
     images.forEach((img, idx)=>{
-      if(idx===i){
-        img.classList.add('active');
-      }else{
-        img.classList.remove('active');
-      }
+      img.classList.toggle('active', idx===i);
     });
   }
 
@@ -492,9 +502,7 @@ document.querySelectorAll('.carousel').forEach(carousel => {
 
   // Mostra a primeira imagem inicialmente
   showImage(index);
-
 });
-
 </script>
 
 </body>
